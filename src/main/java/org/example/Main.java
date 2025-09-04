@@ -4,36 +4,30 @@ package org.example;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     
-    public static boolean condition(int i) {
-        int totalLoop = 5;
-        return i <= totalLoop;
-    }
-
     public static void main(String[] args) {
-        // BREAK
-        int todo = 0;
-        int task = 10;
-        while (todo < task) {
-            System.out.println(todo);
-            todo++;
-            if (todo == 6) {
-                break;
-            }
-        }
+        int[] nilai = {
+                1, // 0
+                2, // 1
+                3, // 2
+                4, // 3
+                5, // 4
+                6, // 5
+                7, // 6
+                8, // 7
+                9, // 8
+                10, // 9
+                11, // 10
+                12, // 11
+        };
 
-        System.out.println("===================");
+        int[] nilaiHasilCopy = new int[5];
 
-        int myTodo = 0;
-        int allTask = 20;
+        nilaiHasilCopy[0] = nilai[0];
 
-        while (myTodo < allTask) {
-            myTodo++;
-            if (myTodo % 4 == 0) {
-                continue;
-            } else {
-                System.out.println(myTodo);
-            }
-        }
-
+        System.out.println(nilai[3]);
+        System.out.println(nilai[11]);
+        System.out.println(nilai);
+        System.out.println(nilai[nilai.length - 1]);
+        System.out.println(nilaiHasilCopy[4]);
     }
 }
