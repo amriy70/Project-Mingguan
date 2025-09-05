@@ -34,7 +34,7 @@ public class Main {
                 {9, 10, 11, 12},
                 {13, 14, 15, 16}
         };
-    String spawn = "";
+    String spawn = " ";
 
         for (int baris = 0; baris < gameMap.length; baris++) {
             for (int kolom = 0; kolom < gameMap[baris].length; kolom++) {
