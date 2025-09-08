@@ -4,55 +4,41 @@ package org.example;
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    public static void main(String[] args) {
-        int[][] myArray = {
-                { 1, 2, 3, 4 },
-                { 5, 6, 7, 8 },
-                { 9, 10, 11, 12 },
-                { 13, 14, 15, 16 }
+    public static void main(String[] args) {             
+      Product produk01 = new Product();
+        produk01.setId("P001");
+        produk01.setName("Produk 1");
+        produk01.setPrice(25000);
+
+        Product produk02 = new Product();
+        produk02.setId("P002");
+        produk02.setName("Produk 2");
+        produk02.setPrice(10500);
+
+        Product produk03 = new Product();
+        produk03.setId("P003");
+        produk03.setName("Produk 3");
+        produk03.setPrice(94500);
+
+         Cart[] carts = {
+                new Cart(produk01, (byte) 2), // object cart 0
+                new Cart(produk02, (byte) 1), // object cart 1
+                new Cart(produk03, (byte) 5), // object cart 2
         };
 
-        System.out.println(myArray[1][2]);
-        System.out.println(myArray[3][2]);
+        int grandTotal = 0;
 
-        for (int[] baris : myArray) {
-            for (int value : baris) {
-                System.out.println(value);
-            }
+        for (Cart cart : carts) {
+            System.out.println(cart.getProduct().getName());
+            System.out.println("Harga: " + cart.getProduct().getPrice());
+            System.out.println("Quantity: " + cart.getQuantity());
+            System.out.println("Subtotal: " + cart.getSubtotal());
+            grandTotal += cart.getSubtotal();
         }
 
-        for (int baris = 0; baris < myArray.length; baris++) {
-            for (int kolom = 0; kolom < myArray[baris].length; kolom++) {
-                int cell = myArray[baris][kolom];
-                System.out.println("Baris ke " + baris + " Kolom ke " + kolom + " Nilainya adalah = " + cell);
-            }
-        }
+        System.out.println("Total yang harus di bayar: " + grandTotal);
 
-        int [][] gameMap = {
-                {1, 2, 3, 4},
-                {5, 6, 7, 8},
-                {9, 10, 11, 12},
-                {13, 14, 15, 16}
-        };
-    String spawn = " ";
-
-        for (int baris = 0; baris < gameMap.length; baris++) {
-            for (int kolom = 0; kolom < gameMap[baris].length; kolom++) {
-                int cell = myArray[baris][kolom];
-                if (cell % 3 == 0) {
-                    spawn += "\nX: " + baris + "," + "Y: " + kolom;
-                    continue;
-                }
-
-                System.out.println("Safe => X: " + baris + "," + "Y: " + kolom + " " + cell);
-            }
-        }
-
-        System.out.println("Spawn: " + spawn);
-        // berikut adalah map untuk game
-        // map yang sisa bagi 3 = 0 adalah
-        // tempat enemy berada, hindari map itu
-        // spawn -> nyatet letak koordinat musuh (x % 3 = 0).
-        // catatan spawn di cetak
+        // quantity => keranjang belanja => object Cart
+        // stock => punya produk
     }
-} 
+   } 
