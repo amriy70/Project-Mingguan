@@ -26,7 +26,12 @@ public class Main {
                 new Cart(produk03, (byte) 5), // object cart 2
         };
 
-        int grandTotal = 0;
+        Payment paymentSummary = new Payment(carts);
+
+        paymentSummary.summary();
+
+        /* 
+         int grandTotal = 0;
 
         for (Cart cart : carts) {
             System.out.println(cart.getProduct().getName());
@@ -37,6 +42,8 @@ public class Main {
         }
 
         System.out.println("Total yang harus di bayar: " + grandTotal);
+        */
+        
 
         // quantity => keranjang belanja => object Cart
         // stock => punya produk
