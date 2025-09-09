@@ -8,6 +8,7 @@ public class Cart {
     public Cart (Product product, byte quantity){
         this.product = product;
         this.quantity = quantity;
+        setSubtotal();
     }
 
   public Product getProduct() {

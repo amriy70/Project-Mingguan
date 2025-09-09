@@ -26,12 +26,7 @@ public class Main {
                 new Cart(produk03, (byte) 5), // object cart 2
         };
 
-        Payment paymentSummary = new Payment(carts);
-
-        paymentSummary.summary();
-
-        /* 
-         int grandTotal = 0;
+        int grandTotal = 0;
 
         for (Cart cart : carts) {
             System.out.println(cart.getProduct().getName());
@@ -41,11 +36,21 @@ public class Main {
             grandTotal += cart.getSubtotal();
         }
 
+        Discount diskon = new Discount(30);
+        Payment payment = new Payment(grandTotal, diskon);
+
+        System.out.println("Harga before diskon: " + payment.getTotalBeforDiscount());
+        System.out.println("Diskon: " + (int) (diskon.getPercentage() * 100) + "%" );
+        System.out.println("Harga diskon: " + payment.getDiscountAmount());
+        System.out.println("Harga after diskon: " + payment.getTotalAfterDiscount());
+
+         //Payment paymentSummary = new Payment(carts);
+         //paymentSummary.summary();
+         
+        /* 
+         
         System.out.println("Total yang harus di bayar: " + grandTotal);
         */
         
-
-        // quantity => keranjang belanja => object Cart
-        // stock => punya produk
     }
    } 
